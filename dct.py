@@ -1,7 +1,3 @@
-"""
-Минимальная DCT стеганография для BMP (рабочая)
-"""
-
 import numpy as np
 from PIL import Image
 import cv2
@@ -19,7 +15,7 @@ def bits_to_text(bits: list) -> str:
     if len(bits) < 32:
         return ""
     
-    # Извлекаем длину
+    # Get length
     length_bytes = bytearray()
     for i in range(0, 32, 8):
         if i + 8 > len(bits):
@@ -38,7 +34,7 @@ def bits_to_text(bits: list) -> str:
     if len(bits) < total_bits_needed:
         return ""
     
-    # Извлекаем сообщение
+    # Extract message
     bytes_data = bytearray()
     for i in range(32, total_bits_needed, 8):
         if i + 8 > len(bits):
